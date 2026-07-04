@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Split Trip — Track it. Split it. Take off.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="tag">
+    <div class="brand">
+      <div class="hole">✈</div>
+      <div>
+        <h1>Split Trip</h1>
+        <p>Track it. Split it. Take off.</p>
+      </div>
+    </div>
+    <div class="trip-chip" id="tripChip">No trip yet</div>
+  </header>
+
+  <nav class="steps">
+    <button data-panel="setup" class="active">01 · Trip Setup</button>
+    <button data-panel="expenses">02 · Expenses</button>
+    <button data-panel="dashboard">03 · Dashboard</button>
+    <button data-panel="settle">04 · Settle Up</button>
+  </nav>
+
+  <!-- SETUP -->
+  <section class="panel active" id="setup">
+    <div class="card">
+      <h2>Name your trip</h2>
+      <input type="text" id="tripName" placeholder="e.g. Goa Trip 2026">
+      <div class="row">
+        <div>
+          <label>Add a traveller</label>
+          <input type="text" id="memberInput" placeholder="Type a name and hit Enter">
+        </div>
+      </div>
+      <div class="chips" id="memberChips"></div>
+      <button class="btn" id="startTripBtn">Save & Continue →</button>
+    </div>
+  </section>
+
+  <!-- EXPENSES -->
+  <section class="panel" id="expenses">
+    <div class="card">
+      <h2>Log an expense</h2>
+      <div class="row">
+        <div>
+          <label>Description</label>
+          <input type="text" id="expDesc" placeholder="e.g. Hotel booking">
+        </div>
+        <div>
+          <label>Amount (₹)</label>
+          <input type="number" id="expAmount" placeholder="0">
+        </div>
+      </div>
+      <label>Paid by</label>
+      <select id="expPaidBy"></select>
+      <label>Category</label>
+      <div class="category-pick" id="categoryPick"></div>
+      <label>Split among</label>
+      <div class="checkbox-list" id="splitAmong"></div>
+      <button class="btn" id="addExpenseBtn">+ Add Expense</button>
+    </div>
+    <div class="card">
+      <h2>Expense log</h2>
+      <div id="expenseList"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="panel" id="dashboard">
+    <div class="card">
+      <h2>Trip overview</h2>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="row">
+        <div style="flex:1;min-width:260px;">
+          <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+        </div>
+        <div style="flex:1;min-width:260px;">
+          <div class="chart-wrap"><canvas id="balanceChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTLE -->
+  <section class="panel" id="settle">
+    <div class="card">
+      <div class="toolbar">
+        <h2 style="margin:0;">Boarding passes to settle</h2>
+      </div>
+      <div class="helper">Minimum number of payments needed to clear every debt in the group.</div>
+      <div class="pass-list" id="passList"></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
