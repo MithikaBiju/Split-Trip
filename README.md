@@ -91,7 +91,9 @@ Split-Trip/
 
 Managing expenses during group trips often becomes confusing when multiple people pay for different activities. Split Trip solves this problem by automatically tracking expenses, calculating balances, and generating the most efficient settlement plan, allowing travellers to spend less time doing math and more time enjoying their trip.
 
-## Author**Mithika Biju**
+## Author
+
+**Mithika Biju**
 
 B.Tech Computer Science Student
 
